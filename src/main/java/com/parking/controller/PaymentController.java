@@ -1,0 +1,90 @@
+package com.parking.controller;
+
+import com.parking.model.Payment;
+import com.parking.service.PaymentService;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+
+public class PaymentController {
+
+    @FXML
+    private TextField carNumberField;
+
+    @FXML
+    private Label parkingTimeLabel;
+
+    @FXML
+    private Label feeLabel;
+
+    @FXML
+    private Label resultLabel;
+
+    private final PaymentService paymentService = new PaymentService();
+
+    // 차량 번호 조회 및 요금 표시
+    @FXML
+    private void handleSearch() {
+
+        String carNumber = carNumberField.getText().trim();
+
+        if (carNumber.isEmpty()) {
+            showMessage("차량 번호를 입력하세요.");
+            return;
+        }
+
+        try {
+            int fee = paymentService.getParkingFee(carNumber);
+
+            feeLabel.setText(String.format("%,d원", fee));
+            resultLabel.setText("결제 대기 중");
+
+        } catch (IllegalArgumentException e) {
+            showMessage(e.getMessage());
+        }
+    }
+
+    // 결제 처리
+    @FXML
+    private void handlePayment(String paymentMethod) {
+
+        String carNumber = carNumberField.getText().trim();
+
+        try {
+            Payment payment = paymentService.processPayment(
+                    carNumber, paymentMethod
+            );
+
+            resultLabel.setText(
+                    payment.getPaymentMethod() + " 결제 완료"
+            );
+
+            feeLabel.setText(
+                    String.format("%,d원", payment.getAmount())
+            );
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            showMessage(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void handleCashPayment() {
+        handlePayment("현금");
+    }
+
+    @FXML
+    private void handleCardPayment() {
+        handlePayment("카드");
+    }
+
+    private void showMessage(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("안내");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+}
