@@ -36,21 +36,32 @@ public class PaymentController {
         }
 
         try {
+            String parkingTime =
+                    paymentService.getParkingDuration(carNumber);
+
             int fee = paymentService.getParkingFee(carNumber);
 
+            parkingTimeLabel.setText(parkingTime);
             feeLabel.setText(String.format("%,d원", fee));
             resultLabel.setText("결제 대기 중");
 
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            parkingTimeLabel.setText("-");
+            feeLabel.setText("-");
+            resultLabel.setText("요금 조회 실패");
             showMessage(e.getMessage());
         }
     }
 
     // 결제 처리
-    @FXML
     private void handlePayment(String paymentMethod) {
 
         String carNumber = carNumberField.getText().trim();
+
+        if (carNumber.isEmpty()) {
+            showMessage("먼저 차량 번호를 입력하세요.");
+            return;
+        }
 
         try {
             Payment payment = paymentService.processPayment(

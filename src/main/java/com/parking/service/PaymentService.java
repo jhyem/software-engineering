@@ -47,6 +47,34 @@ public class PaymentService {
         return feeService.calculateFee(record);
     }
 
+    // 차량 번호로 주차 시간 조회
+    public String getParkingDuration(String carNumber) {
+
+        if (carNumber == null || carNumber.trim().isEmpty()) {
+            throw new IllegalArgumentException("차량 번호를 입력하세요.");
+        }
+
+        ParkingRecord record = findActiveRecord(carNumber.trim());
+
+        if (record == null) {
+            throw new IllegalArgumentException(
+                    "주차 중인 차량을 찾을 수 없습니다."
+            );
+        }
+
+        LocalDateTime endTime = LocalDateTime.now();
+
+        long minutes = java.time.Duration.between(
+                record.getEntryTime(), endTime
+        ).toMinutes();
+
+        if (minutes < 0) {
+            throw new IllegalArgumentException("주차 기록 시간이 올바르지 않습니다.");
+        }
+
+        return minutes + "분";
+    }
+
     // 결제 처리
     public Payment processPayment(String carNumber, String paymentMethod) {
 
