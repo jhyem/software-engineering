@@ -7,6 +7,11 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 public class PaymentController {
 
@@ -78,6 +83,28 @@ public class PaymentController {
 
         } catch (IllegalArgumentException | IllegalStateException e) {
             showMessage(e.getMessage());
+        }
+    }
+
+    // 메인 화면으로 돌아가기
+    @FXML
+    private void handleBack() {
+
+        try {
+            Parent root = FXMLLoader.load(
+                    getClass().getResource(
+                            "/com/parking/view/main.fxml"
+                    )
+            );
+
+            Stage stage = (Stage) carNumberField.getScene()
+                    .getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.setTitle("Smart Parking System");
+
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 

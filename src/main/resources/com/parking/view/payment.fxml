@@ -19,9 +19,14 @@
         <Insets top="40" right="80" bottom="40" left="80"/>
     </padding>
 
-    <!-- 화면 제목 -->
-    <Label text="요금 정산 및 결제"
-           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+    <!-- 화면 제목 및 뒤로 가기 -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Button text="← 메인으로"
+                onAction="#handleBack"/>
+
+        <Label text="요금 정산 및 결제"
+               style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+    </HBox>
 
     <!-- 차량 번호 입력 -->
     <VBox spacing="10" maxWidth="600">
