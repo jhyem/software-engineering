@@ -38,6 +38,7 @@
                     onAction="#openPayment"
                     prefWidth="220" prefHeight="55"/>
             <Button text="차량 위치 조회"
+                    onAction="#openLocation"
                     prefWidth="220" prefHeight="55"/>
          </HBox>
       </VBox>

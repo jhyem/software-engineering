@@ -33,4 +33,26 @@ public class MainController {
             e.printStackTrace();
         }
     }
+
+    // 차량 위치 조회 화면으로 이동
+    @FXML
+    private void openLocation(ActionEvent event) {
+
+        try {
+            Parent root = FXMLLoader.load(
+                    getClass().getResource(
+                            "/com/parking/view/vehicle-location.fxml"
+                    )
+            );
+
+            Stage stage = (Stage) ((Node) event.getSource())
+                    .getScene().getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.setTitle("차량 위치 조회");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
