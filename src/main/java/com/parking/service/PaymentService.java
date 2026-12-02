@@ -23,6 +23,30 @@ public class PaymentService {
         return null;
     }
 
+    // 차량 번호로 주차 요금 조회
+    public int getParkingFee(String carNumber) {
+
+        if (carNumber == null || carNumber.trim().isEmpty()) {
+            throw new IllegalArgumentException("차량 번호를 입력하세요.");
+        }
+
+        // 현재 주차 기록 조회
+        ParkingRecord record = findActiveRecord(carNumber.trim());
+
+        if (record == null) {
+            throw new IllegalArgumentException(
+                    "주차 중인 차량을 찾을 수 없습니다."
+            );
+        }
+
+        if (record.isPaid()) {
+            throw new IllegalStateException("이미 결제된 차량입니다.");
+        }
+
+        // 주차 요금 계산
+        return feeService.calculateFee(record);
+    }
+
     // 결제 처리
     public Payment processPayment(String carNumber, String paymentMethod) {
 
