@@ -37,6 +37,18 @@ public class ParkingService {
         return record;
     }
 
+    public boolean exitVehicle(String vehicleNumber) {
+        ParkingRecord record = findActiveRecord(vehicleNumber);
+        if (record == null || !record.isPaid()) {
+            return false;
+        }
+
+        LocalDateTime exitTime = LocalDateTime.now();
+        parkingSlotService.releaseSlot(record.getSlotId());
+        record.setExitTime(exitTime);
+        return true;
+    }
+
     public ParkingRecord findActiveRecord(String vehicleNumber) {
         String carNumber = normalizeVehicleNumber(vehicleNumber);
         if (carNumber == null || carNumber.isEmpty()) {
