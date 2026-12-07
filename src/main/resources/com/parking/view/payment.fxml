@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.parking.controller.PaymentController"
+      alignment="CENTER"
+      spacing="25"
+      prefWidth="1000"
+      prefHeight="700">
+
+    <padding>
+        <Insets top="40" right="80" bottom="40" left="80"/>
+    </padding>
+
+    <!-- 화면 제목 및 뒤로 가기 -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Button text="← 메인으로"
+                onAction="#handleBack"/>
+
+        <Label text="요금 정산 및 결제"
+               style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <!-- 차량 번호 입력 -->
+    <VBox spacing="10" maxWidth="600">
+        <Label text="차량 번호"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+        <HBox spacing="10">
+            <TextField fx:id="carNumberField"
+                       promptText="차량 번호를 입력하세요."
+                       prefHeight="40"
+                       HBox.hgrow="ALWAYS"/>
+
+            <Button text="요금 조회"
+                    onAction="#handleSearch"
+                    prefWidth="120"
+                    prefHeight="40"/>
+        </HBox>
+    </VBox>
+
+    <!-- 주차 정보 -->
+    <VBox spacing="15" maxWidth="600"
+          style="-fx-background-color: #F5F5F5; -fx-padding: 25; -fx-background-radius: 10;">
+
+        <Label text="주차 정보"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <HBox alignment="CENTER_LEFT">
+            <Label text="주차 시간"
+                   style="-fx-font-size: 16px;"/>
+            <Label fx:id="parkingTimeLabel"
+                   text="-"
+                   style="-fx-font-size: 16px;"/>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT">
+            <Label text="결제 금액"
+                   style="-fx-font-size: 16px;"/>
+            <Label fx:id="feeLabel"
+                   text="-"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2E7D32;"/>
+        </HBox>
+    </VBox>
+
+    <!-- 결제 수단 -->
+    <VBox alignment="CENTER" spacing="15">
+        <Label text="결제 수단 선택"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <HBox alignment="CENTER" spacing="20">
+            <Button text="현금 결제"
+                    onAction="#handleCashPayment"
+                    prefWidth="200"
+                    prefHeight="55"/>
+
+            <Button text="카드 결제"
+                    onAction="#handleCardPayment"
+                    prefWidth="200"
+                    prefHeight="55"/>
+        </HBox>
+    </VBox>
+
+    <!-- 결제 결과 -->
+    <Label fx:id="resultLabel"
+           text="차량 번호를 입력하고 요금을 조회하세요."
+           style="-fx-font-size: 15px;"/>
+
+</VBox>

@@ -1,10 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17"
-            xmlns:fx="http://javafx.com/fxml/1"
-            prefWidth="1000.0"
-            prefHeight="700.0">
 
+<?import javafx.scene.control.Button?>
+<BorderPane prefHeight="700.0" prefWidth="1000.0" fx:controller="com.parking.controller.MainController" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <HBox alignment="CENTER" prefHeight="80.0" prefWidth="200.0" spacing="15.0" BorderPane.alignment="CENTER">
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+         <padding>
+            <Insets bottom="15.0" left="25.0" right="25.0" top="15.0" />
+         </padding>
+         <children>
+            <Label text="Smart Parking System" textAlignment="CENTER">
+               <font>
+                  <Font name="Arial" size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <!-- 메뉴 버튼 -->
+      <VBox alignment="CENTER" spacing="15">
+         <Label text="메뉴"
+                style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+         <HBox alignment="CENTER" spacing="20">
+            <Button text="요금 정산 및 결제"
+                    onAction="#openPayment"
+                    prefWidth="220" prefHeight="55"/>
+            <Button text="차량 위치 조회"
+                    onAction="#openLocation"
+                    prefWidth="220" prefHeight="55"/>
+         </HBox>
+      </VBox>
+   </center>
 </BorderPane>
