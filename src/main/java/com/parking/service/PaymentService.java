@@ -10,17 +10,58 @@ public class PaymentService {
 
     private final ParkingFeeService feeService = new ParkingFeeService();
 
-    // 차량 번호로 현재 주차 기록 조회
-    private ParkingRecord findActiveRecord(String carNumber) {
+    private final ParkingService parkingService = new ParkingService();
 
-        for (ParkingRecord record : ParkingData.getRecordList()) {
-            if (record.getCarNumber().equals(carNumber)
-                    && record.getExitTime() == null) {
-                return record;
-            }
+    // 차량 번호로 주차 요금 조회
+    public int getParkingFee(String carNumber) {
+
+        if (carNumber == null || carNumber.trim().isEmpty()) {
+            throw new IllegalArgumentException("차량 번호를 입력하세요.");
         }
 
-        return null;
+        // 현재 주차 기록 조회
+        ParkingRecord record = parkingService.findActiveRecord(carNumber.trim());
+
+        if (record == null) {
+            throw new IllegalArgumentException(
+                    "주차 중인 차량을 찾을 수 없습니다."
+            );
+        }
+
+        if (record.isPaid()) {
+            throw new IllegalStateException("이미 결제된 차량입니다.");
+        }
+
+        // 주차 요금 계산
+        return feeService.calculateFee(record);
+    }
+
+    // 차량 번호로 주차 시간 조회
+    public String getParkingDuration(String carNumber) {
+
+        if (carNumber == null || carNumber.trim().isEmpty()) {
+            throw new IllegalArgumentException("차량 번호를 입력하세요.");
+        }
+
+        ParkingRecord record = parkingService.findActiveRecord(carNumber.trim());
+
+        if (record == null) {
+            throw new IllegalArgumentException(
+                    "주차 중인 차량을 찾을 수 없습니다."
+            );
+        }
+
+        LocalDateTime endTime = LocalDateTime.now();
+
+        long minutes = java.time.Duration.between(
+                record.getEntryTime(), endTime
+        ).toMinutes();
+
+        if (minutes < 0) {
+            throw new IllegalArgumentException("주차 기록 시간이 올바르지 않습니다.");
+        }
+
+        return minutes + "분";
     }
 
     // 결제 처리
@@ -33,7 +74,7 @@ public class PaymentService {
         }
 
         // 현재 주차 기록 조회
-        ParkingRecord record = findActiveRecord(carNumber);
+        ParkingRecord record = parkingService.findActiveRecord(carNumber);
 
         if (record == null) {
             throw new IllegalArgumentException("주차 중인 차량을 찾을 수 없습니다.");

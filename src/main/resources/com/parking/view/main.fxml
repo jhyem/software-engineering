@@ -1,28 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/17"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.parking.controller.EntryController"
-      spacing="12" prefWidth="440">
-    <padding>
-        <Insets top="20" right="20" bottom="20" left="20"/>
-    </padding>
-    <fx:define>
-        <TextField fx:id="vehicleNumberField" promptText="예: 12가3456" onAction="#handleEntry"/>
-    </fx:define>
-    <Label text="차량 번호" labelFor="$vehicleNumberField"/>
-    <fx:reference source="vehicleNumberField"/>
-    <HBox spacing="8">
-        <Button fx:id="entryButton" text="번호판 인식 및 입차" onAction="#handleEntry"/>
-        <Button fx:id="exitButton" text="출차 요청" onAction="#handleExit"/>
-    </HBox>
-    <Label fx:id="gateStatusLabel"/>
-    <Label fx:id="resultLabel" wrapText="true"/>
-</VBox>
+
+<?import javafx.scene.control.Button?>
+<BorderPane prefHeight="700.0" prefWidth="1000.0" fx:controller="com.parking.controller.MainController" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <HBox alignment="CENTER" prefHeight="80.0" prefWidth="200.0" spacing="15.0" BorderPane.alignment="CENTER">
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+         <padding>
+            <Insets bottom="15.0" left="25.0" right="25.0" top="15.0" />
+         </padding>
+         <children>
+            <Label text="Smart Parking System" textAlignment="CENTER">
+               <font>
+                  <Font name="Arial" size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <!-- 메뉴 버튼 -->
+      <VBox alignment="CENTER" spacing="15">
+         <HBox alignment="CENTER" spacing="20">
+            <Button text="요금 정산 및 결제"
+                    onAction="#openPayment"
+                    prefWidth="220" prefHeight="55"/>
+            <Button text="차량 위치 조회"
+                    onAction="#openLocation"
+                    prefWidth="220" prefHeight="55"/>
+         </HBox>
+         <fx:include source="entry.fxml"/>
+      </VBox>
+   </center>
+</BorderPane>
