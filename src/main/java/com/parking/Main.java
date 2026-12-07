@@ -1,49 +1,25 @@
 package com.parking;
 
-import com.parking.data.ParkingData;
 import com.parking.data.ParkingInitializer;
-import com.parking.model.ParkingSlot;
-
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class Main extends Application {
 
     @Override
-    public void start(Stage stage) {
-
-        Label label = new Label("JavaFX 실행 성공!");
-
-        StackPane root = new StackPane(label);
-        Scene scene = new Scene(root, 400, 300);
-
+    public void start(Stage stage) throws IOException {
+        ParkingInitializer.initializeParkingSlots();
+        FXMLLoader loader = new FXMLLoader(Main.class.getResource("/com/parking/view/main.fxml"));
         stage.setTitle("Smart Parking System");
-        stage.setScene(scene);
+        stage.setScene(new Scene(loader.load()));
         stage.show();
     }
 
     public static void main(String[] args) {
-
-        // 초기 주차 공간 생성
-        ParkingInitializer.initializeParkingSlots();
-
-        // 초기 데이터 확인
-        System.out.println("===== 주차 공간 초기화 확인 =====");
-        System.out.println("전체 주차 공간: "
-                + ParkingData.getSlotList().size());
-
-        for (ParkingSlot slot : ParkingData.getSlotList()) {
-            System.out.println(
-                    slot.getSlotId() + " | "
-                            + slot.getZone() + " | "
-                            + (slot.isOccupied() ? "주차 중" : "빈 공간")
-            );
-        }
-
-        // JavaFX 실행
         launch(args);
     }
 }
