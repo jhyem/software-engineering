@@ -10,18 +10,7 @@ public class PaymentService {
 
     private final ParkingFeeService feeService = new ParkingFeeService();
 
-    // 차량 번호로 현재 주차 기록 조회
-    private ParkingRecord findActiveRecord(String carNumber) {
-
-        for (ParkingRecord record : ParkingData.getRecordList()) {
-            if (record.getCarNumber().equals(carNumber)
-                    && record.getExitTime() == null) {
-                return record;
-            }
-        }
-
-        return null;
-    }
+    private final ParkingService parkingService = new ParkingService();
 
     // 차량 번호로 주차 요금 조회
     public int getParkingFee(String carNumber) {
@@ -31,7 +20,7 @@ public class PaymentService {
         }
 
         // 현재 주차 기록 조회
-        ParkingRecord record = findActiveRecord(carNumber.trim());
+        ParkingRecord record = parkingService.findActiveRecord(carNumber.trim());
 
         if (record == null) {
             throw new IllegalArgumentException(
@@ -54,7 +43,7 @@ public class PaymentService {
             throw new IllegalArgumentException("차량 번호를 입력하세요.");
         }
 
-        ParkingRecord record = findActiveRecord(carNumber.trim());
+        ParkingRecord record = parkingService.findActiveRecord(carNumber.trim());
 
         if (record == null) {
             throw new IllegalArgumentException(
@@ -85,7 +74,7 @@ public class PaymentService {
         }
 
         // 현재 주차 기록 조회
-        ParkingRecord record = findActiveRecord(carNumber);
+        ParkingRecord record = parkingService.findActiveRecord(carNumber);
 
         if (record == null) {
             throw new IllegalArgumentException("주차 중인 차량을 찾을 수 없습니다.");

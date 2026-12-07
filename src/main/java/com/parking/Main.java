@@ -1,23 +1,21 @@
 package com.parking;
 
+import com.parking.data.ParkingInitializer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.io.IOException;
+
 public class Main extends Application {
 
     @Override
-    public void start(Stage stage) throws Exception {
-
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/com/parking/view/main.fxml")
-        );
-
-        Scene scene = new Scene(loader.load());
-
+    public void start(Stage stage) throws IOException {
+        ParkingInitializer.initializeParkingSlots();
+        FXMLLoader loader = new FXMLLoader(Main.class.getResource("/com/parking/view/main.fxml"));
         stage.setTitle("Smart Parking System");
-        stage.setScene(scene);
+        stage.setScene(new Scene(loader.load()));
         stage.show();
     }
 
